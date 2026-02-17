@@ -12,7 +12,7 @@ public class DeparturesService(IServiceProvider serviceProvider) : BackgroundSer
         {
             using var scope = serviceProvider.CreateScope();
             var enturClient =  scope.ServiceProvider.GetRequiredService<EnturClient>();
-            await RefreshDepartures(enturClient, stoppingToken);
+            // await RefreshDepartures(enturClient, stoppingToken);
         }
         while(await timer.WaitForNextTickAsync(stoppingToken));
     }
